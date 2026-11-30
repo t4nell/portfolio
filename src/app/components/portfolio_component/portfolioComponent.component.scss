@@ -41,6 +41,7 @@ h2 {
 
   &:hover .projectOverlay {
     transform: translateX(0);
+    opacity: 1;
   }
 
   &:hover .projectImage {
@@ -129,7 +130,8 @@ h2 {
   padding: 24px;
   background-color: var(--color-background);
   transform: translateX(-90%);
-  transition: transform 500ms ease;
+  opacity: 0;
+  transition: transform 500ms ease, opacity 400ms ease;
 }
 
 h3 {

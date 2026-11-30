@@ -5,8 +5,8 @@
         </a>
     </div>
 
-    <div class="arrowContainerScroll" aria-hidden="true">
-        <div class="arrowTrack">
+    <a class="arrowContainerScroll" href="#say-hi" [attr.aria-label]="lang.t().hero.scrollDown + ' ' + lang.t().hero.scrollDownSub">
+        <div class="arrowTrack" aria-hidden="true">
             <span
             class="arrow"
             [class]="'arrow arrow--' + direction()"
@@ -15,6 +15,6 @@
             </span>
         </div>
         <span class="arrowContainerLabel">{{ lang.t().hero.scrollDown }}<br>{{ lang.t().hero.scrollDownSub }}</span>
-    </div>
+    </a>
 
 </div>

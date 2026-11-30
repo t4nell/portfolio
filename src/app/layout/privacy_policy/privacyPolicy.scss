@@ -40,9 +40,10 @@
 }
 
 h1 {
-  font-size: clamp(24px, 6vw, 78px);
+  font-size: clamp(22px, 4.2vw + 0.5rem, 78px);
   margin: 0;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .privacyPolicyContent {
@@ -52,9 +53,11 @@ h1 {
   line-height: 1.6;
 
   h2 {
-    font-size: clamp(18px, 3.5vw, 18px);
+    font-size: clamp(18px, 3.5vw + 0.25rem, 18px);
     color: var(--color-accent);
     margin: var(--spacing-sm) 0 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 
     &:hover {
       color: var(--color-accent);
@@ -62,7 +65,7 @@ h1 {
   }
 
   .privacyPolicySubtitle {
-    font-size: clamp(24px, 5vw, 24px);
+    font-size: clamp(18px, 3.5vw + 0.4rem, 24px);
   }
 
   p,

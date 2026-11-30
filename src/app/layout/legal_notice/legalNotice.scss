@@ -52,9 +52,11 @@ h1 {
   line-height: 1.6;
 
   h2 {
-    font-size: clamp(18px, 3.5vw, 18px);
+    font-size: clamp(18px, 3.5vw + 0.25rem, 18px);
     color: var(--color-accent);
     margin: var(--spacing-sm) 0 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 
     &:hover {
       color: var(--color-accent);
@@ -62,7 +64,7 @@ h1 {
   }
 
   .legalNoticeTitle {
-    font-size: clamp(24px, 5vw, 24px);
+    font-size: clamp(18px, 3.5vw + 0.4rem, 24px);
   }
 
   ul {

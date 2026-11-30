@@ -20,23 +20,18 @@
 .arrowContainer {
   display: flex;
   height: 100%;
-  transition: transform 600ms ease;
 
   &--down-left {
     justify-content: flex-end;
-
-    &.arrowContainer--nudge {
-      transform: translate(-24px, 24px);
-    }
   }
 
   &--down-right {
     justify-content: flex-end;
     transform: rotateY(180deg);
+  }
 
-    &.arrowContainer--nudge {
-      transform: rotateY(180deg) translate(-24px, 24px);
-    }
+  &--nudge .arrow {
+    transform: scale(0.75) translate(-24px, 24px);
   }
 }
 
@@ -44,6 +39,7 @@
   display: block;
   transform: scale(0.75);
   transform-origin: center;
+  transition: transform 600ms ease;
 }
 
 @media (max-width: 1000px) {
@@ -58,4 +54,3 @@
     justify-content: center;
   }
 }
-
