@@ -13,6 +13,11 @@ export class Menu {
   readonly lang = inject(LanguageService);
   readonly socials = socials;
 
+  /**
+   * Emits a section navigation request from the overlay menu.
+   * @param event - The click event from a menu link
+   * @param sectionId - The target section id to navigate to
+   */
   onNavigate(event: Event, sectionId: string): void {
     event.preventDefault();
     this.navigate.emit(sectionId);

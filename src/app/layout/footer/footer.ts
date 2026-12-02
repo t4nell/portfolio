@@ -14,6 +14,10 @@ export class Footer {
   readonly lang = inject(LanguageService);
   readonly socials = socials;
 
+  /**
+   * Opens the legal notice view from the footer link.
+   * @param event - The click event from the legal notice link
+   */
   onLegalClick(event: Event): void {
     event.preventDefault();
     this.legalClick.emit();

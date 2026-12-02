@@ -37,11 +37,17 @@ export class App {
   readonly legalOpen = signal(false);
   readonly privacyOpen = signal(false);
 
+  /**
+   * Toggles the overlay menu and syncs body scroll locking.
+   */
   toggleMenu(): void {
     this.menuOpen.update((isOpen) => !isOpen);
     this.syncBodyScroll();
   }
 
+  /**
+   * Opens the legal notice view and closes other overlays.
+   */
   openLegal(): void {
     this.menuOpen.set(false);
     this.privacyOpen.set(false);
@@ -50,6 +56,9 @@ export class App {
     window.scrollTo({ top: 0 });
   }
 
+  /**
+   * Opens the privacy policy view and closes other overlays.
+   */
   openPrivacy(): void {
     this.menuOpen.set(false);
     this.legalOpen.set(false);
@@ -58,6 +67,9 @@ export class App {
     window.scrollTo({ top: 0 });
   }
 
+  /**
+   * Returns to the homepage hero and closes all overlays.
+   */
   goToHero(): void {
     this.menuOpen.set(false);
     this.legalOpen.set(false);
@@ -66,6 +78,10 @@ export class App {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /**
+   * Closes overlays and smoothly scrolls to the given section.
+   * @param sectionId - The DOM id of the target section
+   */
   goToSection(sectionId: string): void {
     this.menuOpen.set(false);
     this.legalOpen.set(false);
@@ -77,7 +93,11 @@ export class App {
     });
   }
 
+  /**
+   * Locks or unlocks body scrolling based on open overlays.
+   */
   private syncBodyScroll(): void {
-    document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
+    const lockScroll = this.menuOpen() || this.legalOpen() || this.privacyOpen();
+    document.body.style.overflow = lockScroll ? 'hidden' : '';
   }
 }

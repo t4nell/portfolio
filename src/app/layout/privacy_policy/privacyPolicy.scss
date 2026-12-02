@@ -1,16 +1,20 @@
 :host {
   display: block;
   width: 100%;
+  height: calc(100vh - var(--header-height));
 }
 
 .privacyPage {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--header-height));
+  height: 100%;
+  overflow: hidden;
 }
 
 .privacyPolicy {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-lg);
@@ -98,7 +102,7 @@ h1 {
 }
 
 .privacyFooter {
-  margin-top: auto;
+  flex-shrink: 0;
   background-color: var(--color-surface-dark);
   color: var(--color-text-light);
   clip-path: polygon(0 0, 100% 120px, 100% 100%, 0 100%);

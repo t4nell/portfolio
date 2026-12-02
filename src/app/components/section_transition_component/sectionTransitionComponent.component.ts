@@ -25,26 +25,47 @@ export class SectionTransitionComponent {
   private readonly arrow = viewChild<ElementRef<HTMLImageElement>>('arrow');
   private readonly destroyRef = inject(DestroyRef);
 
+  /**
+   * Sets up the arrow intersection observer after the first render.
+   */
   constructor() {
-    afterNextRender(() => {
-      const element = this.arrow()?.nativeElement;
-      if (!element) {
-        return;
-      }
+    afterNextRender(() => this.initArrowObserver());
+  }
 
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.intersectionRatio >= 1) {
-            this.nudged.set(true);
-          } else if (entry.intersectionRatio === 0) {
-            this.nudged.set(false);
-          }
-        },
-        { threshold: [0, 1] }
-      );
+  /**
+   * Observes the arrow element and cleans up on destroy.
+   */
+  private initArrowObserver(): void {
+    const element = this.arrow()?.nativeElement;
+    if (!element) {
+      return;
+    }
 
-      observer.observe(element);
-      this.destroyRef.onDestroy(() => observer.disconnect());
-    });
+    const observer = this.createObserver();
+    observer.observe(element);
+    this.destroyRef.onDestroy(() => observer.disconnect());
+  }
+
+  /**
+   * Creates the intersection observer for the transition arrow.
+   * @returns IntersectionObserver watching full visibility of the arrow
+   */
+  private createObserver(): IntersectionObserver {
+    return new IntersectionObserver(
+      ([entry]) => this.onArrowIntersect(entry),
+      { threshold: [0, 1] }
+    );
+  }
+
+  /**
+   * Updates the nudge state when the arrow enters or leaves full view.
+   * @param entry - The latest intersection observer entry
+   */
+  private onArrowIntersect(entry: IntersectionObserverEntry): void {
+    if (entry.intersectionRatio >= 1) {
+      this.nudged.set(true);
+    } else if (entry.intersectionRatio === 0) {
+      this.nudged.set(false);
+    }
   }
 }

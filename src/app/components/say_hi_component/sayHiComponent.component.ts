@@ -57,48 +57,85 @@ export class SayHiComponent {
       !this.isSending()
   );
 
+  /**
+   * Updates the name field from the input event.
+   * @param event - The input event from the name field
+   */
   onNameInput(event: Event): void {
     this.name.set((event.target as HTMLInputElement).value);
     this.clearSendFeedback();
   }
 
+  /**
+   * Updates the email field from the input event.
+   * @param event - The input event from the email field
+   */
   onEmailInput(event: Event): void {
     this.email.set((event.target as HTMLInputElement).value);
     this.clearSendFeedback();
   }
 
+  /**
+   * Updates the message field from the input event.
+   * @param event - The input event from the message field
+   */
   onMessageInput(event: Event): void {
     this.message.set((event.target as HTMLTextAreaElement).value);
     this.clearSendFeedback();
   }
 
+  /**
+   * Updates the privacy checkbox and marks all fields as touched.
+   * @param event - The change event from the privacy checkbox
+   */
   onPrivacyChange(event: Event): void {
     this.privacyAccepted.set((event.target as HTMLInputElement).checked);
     this.touchAll();
     this.clearSendFeedback();
   }
 
+  /**
+   * Marks all fields as touched when the name field loses focus.
+   */
   onNameBlur(): void {
     this.touchAll();
   }
 
+  /**
+   * Marks all fields as touched when the email field loses focus.
+   */
   onEmailBlur(): void {
     this.touchAll();
   }
 
+  /**
+   * Marks all fields as touched when the message field loses focus.
+   */
   onMessageBlur(): void {
     this.touchAll();
   }
 
+  /**
+   * Marks all fields as touched when the privacy checkbox loses focus.
+   */
   onPrivacyBlur(): void {
     this.touchAll();
   }
 
+  /**
+   * Opens the privacy policy view from the form link.
+   * @param event - The click event from the privacy link
+   */
   onPrivacyClick(event: Event): void {
     event.preventDefault();
     this.privacyClick.emit();
   }
 
+  /**
+   * Validates the form and starts sending when all fields are valid.
+   * @param event - The submit event from the contact form
+   * @returns Promise that resolves when submit handling finished
+   */
   async onSubmit(event: Event): Promise<void> {
     event.preventDefault();
     this.touchAll();
@@ -108,30 +145,61 @@ export class SayHiComponent {
       return;
     }
 
+    await this.sendMail();
+  }
+
+  /**
+   * Builds the JSON payload for the contact mail request.
+   * @returns Trimmed name, email and message values
+   */
+  private buildPayload(): { name: string; email: string; message: string } {
+    return {
+      name: this.name().trim(),
+      email: this.email().trim(),
+      message: this.message().trim()
+    };
+  }
+
+  /**
+   * Posts the contact form payload to the mail endpoint.
+   * @returns Promise that resolves to true when the server reports success
+   */
+  private async postMail(): Promise<boolean> {
+    const response = await fetch(SEND_MAIL_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(this.buildPayload())
+    });
+    const result = (await response.json().catch(() => null)) as {
+      success?: boolean;
+    } | null;
+
+    return response.ok && !!result?.success;
+  }
+
+  /**
+   * Applies success or error feedback based on the mail response.
+   * @param ok - Whether the mail request succeeded
+   */
+  private handleMailResponse(ok: boolean): void {
+    if (ok) {
+      this.sendSuccess.set(true);
+      this.resetForm();
+      return;
+    }
+
+    this.sendError.set(true);
+  }
+
+  /**
+   * Sends the contact form and updates loading and feedback state.
+   * @returns Promise that resolves when the send attempt finished
+   */
+  private async sendMail(): Promise<void> {
     this.isSending.set(true);
 
     try {
-      const response = await fetch(SEND_MAIL_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: this.name().trim(),
-          email: this.email().trim(),
-          message: this.message().trim()
-        })
-      });
-
-      const result = (await response.json().catch(() => null)) as {
-        success?: boolean;
-      } | null;
-
-      if (!response.ok || !result?.success) {
-        this.sendError.set(true);
-        return;
-      }
-
-      this.sendSuccess.set(true);
-      this.resetForm();
+      this.handleMailResponse(await this.postMail());
     } catch {
       this.sendError.set(true);
     } finally {
@@ -139,6 +207,9 @@ export class SayHiComponent {
     }
   }
 
+  /**
+   * Clears all form fields and touched flags after a successful send.
+   */
   private resetForm(): void {
     this.name.set('');
     this.email.set('');
@@ -150,11 +221,17 @@ export class SayHiComponent {
     this.privacyTouched.set(false);
   }
 
+  /**
+   * Hides success and error messages for the contact form.
+   */
   private clearSendFeedback(): void {
     this.sendSuccess.set(false);
     this.sendError.set(false);
   }
 
+  /**
+   * Marks every contact form field as touched for validation display.
+   */
   private touchAll(): void {
     this.nameTouched.set(true);
     this.emailTouched.set(true);

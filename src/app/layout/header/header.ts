@@ -23,11 +23,19 @@ export class Header {
 
   readonly lang = inject(LanguageService);
 
+  /**
+   * Handles logo clicks and emits navigation to the hero.
+   * @param event - The click event from the logo link
+   */
   onLogoClick(event: Event): void {
     event.preventDefault();
     this.logoClick.emit();
   }
 
+  /**
+   * Changes the site language through the language service.
+   * @param language - The language code selected in the header
+   */
   setLang(language: Lang): void {
     this.lang.setLang(language);
   }
