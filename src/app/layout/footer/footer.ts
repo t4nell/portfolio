@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { Router } from '@angular/router';
 import { LanguageService } from '../../core/language/language.service';
 import { socials } from '../../core/socials';
 
@@ -10,16 +11,18 @@ import { socials } from '../../core/socials';
 })
 export class Footer {
   readonly showArrow = input(true);
-  readonly legalClick = output<void>();
   readonly lang = inject(LanguageService);
   readonly socials = socials;
 
+  private readonly router = inject(Router);
+
   /**
-   * Opens the legal notice view from the footer link.
+   * Opens the legal notice route from the footer link.
    * @param event - The click event from the legal notice link
+   * @returns Promise that resolves after navigation finished
    */
-  onLegalClick(event: Event): void {
+  async onLegalClick(event: Event): Promise<void> {
     event.preventDefault();
-    this.legalClick.emit();
+    await this.router.navigate(['/legal-notice']);
   }
 }

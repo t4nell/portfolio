@@ -1,41 +1,19 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { AboutMeComponent } from './components/about_me_component/aboutMeComponent.component';
-import { HeroComponent } from './components/hero_component/heroComponent.component';
-import { PortfolioComponent } from './components/portfolio_component/portfolioComponent.component';
-import { ReferencesComponent } from './components/references_component/referencesComponent.component';
-import { SayHiComponent } from './components/say_hi_component/sayHiComponent.component';
-import { SectionTransitionComponent } from './components/section_transition_component/sectionTransitionComponent.component';
-import { SkillsComponent } from './components/skills_component/skillsComponent.component';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
 import { Header } from './layout/header/header';
-import { LegalNotice } from './layout/legal_notice/legalNotice';
 import { Menu } from './layout/menu/menu';
-import { PrivacyPolicy } from './layout/privacy_policy/privacyPolicy';
 
 @Component({
   selector: 'app-root',
-  imports: [
-    RouterOutlet,
-    Header,
-    Menu,
-    LegalNotice,
-    PrivacyPolicy,
-    HeroComponent,
-    AboutMeComponent,
-    SectionTransitionComponent,
-    SkillsComponent,
-    PortfolioComponent,
-    ReferencesComponent,
-    SayHiComponent
-  ],
+  imports: [RouterOutlet, Header, Menu],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class App {
+  private readonly router = inject(Router);
+
   readonly menuOpen = signal(false);
-  readonly legalOpen = signal(false);
-  readonly privacyOpen = signal(false);
 
   /**
    * Toggles the overlay menu and syncs body scroll locking.
@@ -46,47 +24,25 @@ export class App {
   }
 
   /**
-   * Opens the legal notice view and closes other overlays.
+   * Closes the menu, goes home and scrolls to the hero.
+   * @returns Promise that resolves after navigation finished
    */
-  openLegal(): void {
+  async goToHero(): Promise<void> {
     this.menuOpen.set(false);
-    this.privacyOpen.set(false);
-    this.legalOpen.set(true);
     this.syncBodyScroll();
-    window.scrollTo({ top: 0 });
-  }
-
-  /**
-   * Opens the privacy policy view and closes other overlays.
-   */
-  openPrivacy(): void {
-    this.menuOpen.set(false);
-    this.legalOpen.set(false);
-    this.privacyOpen.set(true);
-    this.syncBodyScroll();
-    window.scrollTo({ top: 0 });
-  }
-
-  /**
-   * Returns to the homepage hero and closes all overlays.
-   */
-  goToHero(): void {
-    this.menuOpen.set(false);
-    this.legalOpen.set(false);
-    this.privacyOpen.set(false);
-    this.syncBodyScroll();
+    await this.router.navigate(['/']);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   /**
-   * Closes overlays and smoothly scrolls to the given section.
+   * Closes the menu, goes home and scrolls to a section.
    * @param sectionId - The DOM id of the target section
+   * @returns Promise that resolves after navigation finished
    */
-  goToSection(sectionId: string): void {
+  async goToSection(sectionId: string): Promise<void> {
     this.menuOpen.set(false);
-    this.legalOpen.set(false);
-    this.privacyOpen.set(false);
     this.syncBodyScroll();
+    await this.router.navigate(['/']);
     document.getElementById(sectionId)?.scrollIntoView({
       behavior: 'smooth',
       block: 'start'
@@ -94,10 +50,9 @@ export class App {
   }
 
   /**
-   * Locks or unlocks body scrolling based on open overlays.
+   * Locks or unlocks body scrolling based on the menu state.
    */
   private syncBodyScroll(): void {
-    const lockScroll = this.menuOpen() || this.legalOpen() || this.privacyOpen();
-    document.body.style.overflow = lockScroll ? 'hidden' : '';
+    document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
   }
 }

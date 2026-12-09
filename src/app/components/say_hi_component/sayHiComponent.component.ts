@@ -3,9 +3,9 @@ import {
   Component,
   computed,
   inject,
-  output,
   signal
 } from '@angular/core';
+import { Router } from '@angular/router';
 import { Footer } from '../../layout/footer/footer';
 import { LanguageService } from '../../core/language/language.service';
 
@@ -20,8 +20,7 @@ const SEND_MAIL_URL = '/sendMail.php';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SayHiComponent {
-  readonly legalClick = output<void>();
-  readonly privacyClick = output<void>();
+  private readonly router = inject(Router);
   readonly lang = inject(LanguageService);
 
   readonly name = signal('');
@@ -123,12 +122,13 @@ export class SayHiComponent {
   }
 
   /**
-   * Opens the privacy policy view from the form link.
+   * Opens the privacy policy route from the form link.
    * @param event - The click event from the privacy link
+   * @returns Promise that resolves after navigation finished
    */
-  onPrivacyClick(event: Event): void {
+  async onPrivacyClick(event: Event): Promise<void> {
     event.preventDefault();
-    this.privacyClick.emit();
+    await this.router.navigate(['/privacy-policy']);
   }
 
   /**

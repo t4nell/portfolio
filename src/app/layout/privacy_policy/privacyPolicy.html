@@ -4,7 +4,7 @@
       class="backArrowContainer"
       type="button"
       [attr.aria-label]="lang.t().privacy.backAria"
-      (click)="backClick.emit()"
+      (click)="goHome()"
     >
       <img src="/assets/icons/project/backArrow.svg" alt="" class="backArrow">
     </button>
@@ -67,7 +67,7 @@
 
   <div class="privacyFooter">
     <div class="content-limit privacyFooterInner">
-      <app-footer [showArrow]="false" (legalClick)="legalClick.emit()" />
+      <app-footer [showArrow]="false" />
     </div>
   </div>
 </div>

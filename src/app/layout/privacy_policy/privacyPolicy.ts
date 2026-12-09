@@ -1,6 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
-import { Footer } from '../footer/footer';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  inject
+} from '@angular/core';
+import { Router } from '@angular/router';
 import { LanguageService } from '../../core/language/language.service';
+import { Footer } from '../footer/footer';
 
 @Component({
   selector: 'app-privacy-policy',
@@ -10,7 +16,22 @@ import { LanguageService } from '../../core/language/language.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PrivacyPolicy {
-  readonly backClick = output<void>();
-  readonly legalClick = output<void>();
+  private readonly router = inject(Router);
   readonly lang = inject(LanguageService);
+
+  /**
+   * Scrolls to the top after the privacy policy page rendered.
+   */
+  constructor() {
+    afterNextRender(() => window.scrollTo({ top: 0 }));
+  }
+
+  /**
+   * Navigates back to the homepage from the privacy policy.
+   * @returns Promise that resolves after navigation finished
+   */
+  async goHome(): Promise<void> {
+    await this.router.navigate(['/']);
+    window.scrollTo({ top: 0 });
+  }
 }
