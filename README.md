@@ -1,59 +1,96 @@
-# Portfolio
+# Portfolio – Michel Korfmacher
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
+Persönliche Portfolio-Website als Angular-App. Zeigt Projekte, Skills und Referenzen und enthält ein Kontaktformular sowie Impressum und Datenschutzerklärung.
 
-## Development server
+Live: [michel-korfmacher.de](https://michel-korfmacher.de)
 
-To start a local development server, run:
+## Features
+
+- Einseiten-Portfolio mit Hero, About, Skills, Portfolio, References und Kontakt
+- Sprachumschaltung EN / DE
+- Eigene Routen für Legal Notice und Privacy Policy (Browser-Zurück funktioniert)
+- Kontaktformular mit Validierung und Versand über `sendMail.php`
+- Responsive Layout inkl. Widescreen ab 1440px
+
+## Tech Stack
+
+- Angular 21 (Standalone Components)
+- TypeScript
+- SCSS
+- Angular Router
+- PHP (`sendMail.php`) für den Mailversand auf ALL-INKL
+
+## Gezeigte Projekte
+
+| Projekt | URL |
+| --- | --- |
+| Poll-App | https://pollapp.michel-korfmacher.de |
+| Succublood | https://succublood.michel-korfmacher.de |
+| Join | https://join.michel-korfmacher.de |
+| Memory | https://memory.michel-korfmacher.de |
+
+## Routen
+
+| Pfad | Seite |
+| --- | --- |
+| `/` | Startseite |
+| `/legal-notice` | Impressum |
+| `/privacy-policy` | Datenschutzerklärung |
+
+## Voraussetzungen
+
+- Node.js 20 oder neuer
+- npm
+
+## Lokal starten
+
+```bash
+npm install
+npm start
+```
+
+Die App läuft unter `http://localhost:4200/` und lädt bei Änderungen automatisch neu.
+
+Alternativ:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Build
 
 ```bash
-ng generate component component-name
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Der Upload-Ordner liegt unter:
 
-```bash
-ng generate --help
+```text
+dist/portfolio/browser
 ```
 
-## Building
+Dort befinden sich u. a.:
 
-To build the project run:
+- `index.html` und die gebauten JS/CSS-Dateien
+- `assets/`
+- `sendMail.php`
+- `.htaccess` (wichtig für die Angular-Routen auf dem Server)
 
-```bash
-ng build
+## Deployment (ALL-INKL)
+
+1. Inhalt von `dist/portfolio/browser` in den Webroot der Domain hochladen
+2. Sicherstellen, dass `.htaccess` mit hochgeladen wird (sonst liefern `/legal-notice` und `/privacy-policy` beim Reload einen 404)
+3. Kontaktformular testen (`sendMail.php` muss erreichbar sein)
+
+## Projektstruktur (Auszug)
+
+```text
+src/app/
+  components/     Sections (Hero, About, Skills, Portfolio, …)
+  layout/         Header, Menu, Footer, Home, Legal, Privacy
+  core/           LanguageService, Übersetzungen, Social Links
+public/
+  assets/         Bilder, Icons, Fonts
+  sendMail.php    Kontaktformular-Backend
+  .htaccess       SPA-Fallback für den Apache-Server
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
