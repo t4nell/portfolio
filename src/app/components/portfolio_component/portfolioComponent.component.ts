@@ -56,15 +56,15 @@ export class PortfolioComponent {
       github: 'https://github.com/t4nell/Join-455'
     },
     {
-      name: 'Pokemox',
-      skills: 'Figma | Rest-API | JavaScript | HTML | CSS',
+      name: 'Memory',
+      skills: 'Figma | TypeScript | HTML | CSS | Vite',
       description: {
-        en: 'Pokémon encyclopedia powered by the PokeAPI. \nBrowse the catalog, inspect types and stats and \nopen detailed profiles for each Pokémon.',
-        de: 'Pokémon-Enzyklopädie auf Basis der PokeAPI. \nDurchsuche den Katalog, sieh Typen und Stats an und \nöffne detaillierte Profile für jedes Pokémon.'
+        en: 'Two-player memory game in the browser. \nChoose a theme, starting player and board size, \nthen flip cards to find matching pairs.',
+        de: 'Zweispieler-Memory im Browser. \nWähle Theme, Startspieler und Spielfeldgröße, \ndecke Karten auf und finde passende Paare.'
       },
-      image: '/assets/images/pokemox.webp',
-      link: 'https://pokemox.michel-korfmacher.de',
-      github: 'https://github.com/t4nell/Pokemox'
+      image: '/assets/images/memory.webp',
+      link: 'https://memory.michel-korfmacher.de',
+      github: 'https://github.com/t4nell/Memory-app'
     }
   ];
 
