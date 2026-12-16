@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { LanguageService } from '../../core/language/language.service';
 import { Lang } from '../../core/language/translations';
+import { StaggerOnScrollDirective } from '../../core/stagger-on-scroll.directive';
 
 interface Reference {
   name: string;
@@ -10,6 +11,7 @@ interface Reference {
 
 @Component({
   selector: 'app-references-component',
+  imports: [StaggerOnScrollDirective],
   templateUrl: './referencesComponent.component.html',
   styleUrl: './referencesComponent.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

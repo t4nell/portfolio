@@ -84,41 +84,41 @@ export class SayHiComponent {
   }
 
   /**
-   * Updates the privacy checkbox and marks all fields as touched.
+   * Updates the privacy checkbox and marks it as touched.
    * @param event - The change event from the privacy checkbox
    */
   onPrivacyChange(event: Event): void {
     this.privacyAccepted.set((event.target as HTMLInputElement).checked);
-    this.touchAll();
+    this.privacyTouched.set(true);
     this.clearSendFeedback();
   }
 
   /**
-   * Marks all fields as touched when the name field loses focus.
+   * Marks the name field as touched when it loses focus.
    */
   onNameBlur(): void {
-    this.touchAll();
+    this.nameTouched.set(true);
   }
 
   /**
-   * Marks all fields as touched when the email field loses focus.
+   * Marks the email field as touched when it loses focus.
    */
   onEmailBlur(): void {
-    this.touchAll();
+    this.emailTouched.set(true);
   }
 
   /**
-   * Marks all fields as touched when the message field loses focus.
+   * Marks the message field as touched when it loses focus.
    */
   onMessageBlur(): void {
-    this.touchAll();
+    this.messageTouched.set(true);
   }
 
   /**
-   * Marks all fields as touched when the privacy checkbox loses focus.
+   * Marks the privacy checkbox as touched when it loses focus.
    */
   onPrivacyBlur(): void {
-    this.touchAll();
+    this.privacyTouched.set(true);
   }
 
   /**

@@ -42,7 +42,10 @@ h2 {
   padding: var(--spacing-md);
   border: var(--border-width) solid var(--color-text);
   text-align: center;
-  transition: border-color var(--transition);
+  transition:
+    border-color var(--transition),
+    opacity 900ms ease,
+    transform 900ms ease;
 
   &:hover {
     border-color: var(--color-accent);
@@ -50,6 +53,29 @@ h2 {
     .referenceQuoteIcon {
       color: var(--color-accent);
     }
+  }
+}
+
+.stagger-on-scroll--visible {
+  .referenceCard:nth-child(1) {
+    transition:
+      border-color var(--transition),
+      opacity 900ms ease 0ms,
+      transform 900ms ease 0ms;
+  }
+
+  .referenceCard:nth-child(2) {
+    transition:
+      border-color var(--transition),
+      opacity 900ms ease 500ms,
+      transform 900ms ease 500ms;
+  }
+
+  .referenceCard:nth-child(3) {
+    transition:
+      border-color var(--transition),
+      opacity 900ms ease 1000ms,
+      transform 900ms ease 1000ms;
   }
 }
 

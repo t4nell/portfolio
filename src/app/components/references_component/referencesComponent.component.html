@@ -5,7 +5,7 @@
       <p class="referencesDescription">{{ lang.t().references.description }}</p>
     </div>
 
-    <div class="referencesList">
+    <div class="referencesList" appStaggerOnScroll>
       @for (reference of references(); track reference.name) {
         <figure class="referenceCard">
           <span class="referenceQuoteIcon" aria-hidden="true">&#8221;</span>

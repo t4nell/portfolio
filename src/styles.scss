@@ -50,6 +50,47 @@ h2 {
 	}
 }
 
+.stagger-on-scroll > * {
+	opacity: 0;
+	transform: translate3d(0, 1rem, 0);
+	transition:
+		opacity 900ms ease,
+		transform 900ms ease;
+}
+
+.stagger-on-scroll--visible > * {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+@for $i from 1 through 12 {
+	.stagger-on-scroll--visible > *:nth-child(#{$i}) {
+		transition-delay: #{($i - 1) * 500}ms;
+	}
+}
+
+.reveal-on-scroll {
+	opacity: 0;
+	transform: translate3d(0, 1rem, 0);
+	transition:
+		opacity 900ms ease,
+		transform 900ms ease;
+}
+
+.reveal-on-scroll--visible {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stagger-on-scroll > *,
+	.reveal-on-scroll {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
 h3 {
 	font-size: 64px;
 }

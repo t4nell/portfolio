@@ -12,10 +12,57 @@ h1 {
   display: flex;
   flex-direction: column;
   font-weight: 800;
+  overflow: hidden;
 }
 
 h1 span {
   align-self: center;
+}
+
+.headlineWord {
+  opacity: 0;
+}
+
+.headlineWord--fromLeft {
+  animation: headlineSlideFromLeft 700ms ease forwards;
+  animation-delay: 80ms;
+}
+
+.headlineWord--fromRight {
+  animation: headlineSlideFromRight 700ms ease forwards;
+  animation-delay: 200ms;
+}
+
+@keyframes headlineSlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-3rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes headlineSlideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(3rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headlineWord--fromLeft,
+  .headlineWord--fromRight {
+    opacity: 1;
+    animation: none;
+  }
 }
 
 .headlineSignature {

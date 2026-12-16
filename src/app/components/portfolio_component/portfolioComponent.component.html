@@ -7,7 +7,7 @@
 
     <div class="portfolioList">
       @for (project of projects(); track project.name; let i = $index, odd = $odd) {
-        <article class="projectCard" [class.projectCardImageRight]="odd">
+        <article class="projectCard" [class.projectCardImageRight]="odd" appRevealOnScroll>
           <div class="projectLink">
             <a
               class="projectPreview"

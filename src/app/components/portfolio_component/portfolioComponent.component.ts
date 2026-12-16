@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { LanguageService } from '../../core/language/language.service';
 import { Lang } from '../../core/language/translations';
+import { RevealOnScrollDirective } from '../../core/reveal-on-scroll.directive';
 
 interface Project {
   name: string;
@@ -13,6 +14,7 @@ interface Project {
 
 @Component({
   selector: 'app-portfolio-component',
+  imports: [RevealOnScrollDirective],
   templateUrl: './portfolioComponent.component.html',
   styleUrl: './portfolioComponent.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
