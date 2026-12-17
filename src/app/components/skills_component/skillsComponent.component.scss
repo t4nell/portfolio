@@ -1,7 +1,7 @@
 :host {
   display: block;
   width: 100%;
-  scroll-margin-top: var(--header-height);
+  scroll-margin-top: calc(var(--header-height) + 70px);
 }
 
 .skillsLimit {
@@ -79,6 +79,18 @@
     font-weight: 600;
     text-align: center;
     transition: color var(--transition);
+  }
+}
+
+.skillsContainer.stagger-on-scroll > div {
+  transition:
+    opacity 50ms ease,
+    transform 50ms ease;
+}
+
+@for $i from 1 through 10 {
+  .skillsContainer.stagger-on-scroll--visible > div:nth-child(#{$i}) {
+    transition-delay: #{($i - 1) * 250}ms;
   }
 }
 

@@ -2,7 +2,7 @@
   display: block;
   width: 100%;
   margin-bottom: var(--spacing-lg);
-  scroll-margin-top: var(--header-height);
+  scroll-margin-top: calc(var(--header-height) + 50px);
 }
 
 .portfolioLimit {
@@ -278,6 +278,7 @@ h3 {
   .projectImage {
     height: auto;
     aspect-ratio: 16 / 10;
+    filter: none;
   }
 
   .projectArrow {
