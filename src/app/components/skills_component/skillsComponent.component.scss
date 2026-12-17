@@ -84,13 +84,13 @@
 
 .skillsContainer.stagger-on-scroll > div {
   transition:
-    opacity 50ms ease,
-    transform 50ms ease;
+    opacity 20ms ease,
+    transform 20ms ease;
 }
 
 @for $i from 1 through 10 {
   .skillsContainer.stagger-on-scroll--visible > div:nth-child(#{$i}) {
-    transition-delay: #{($i - 1) * 250}ms;
+    transition-delay: #{($i - 1) * 100}ms;
   }
 }
 

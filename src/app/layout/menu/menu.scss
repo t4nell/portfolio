@@ -2,13 +2,11 @@
   position: fixed;
   top: var(--header-height);
   bottom: 0;
-  left: 50%;
+  left: 0;
   z-index: 9;
   display: block;
   width: 100%;
-  max-width: var(--content-width);
   overflow: auto;
-  transform: translateX(-50%);
   background-color: var(--color-background);
   background-image: radial-gradient(
     rgba(0, 0, 0, 0.08) 1px,
@@ -127,7 +125,7 @@
   padding: 125px var(--spacing-md) var(--spacing-md);
   background-color: var(--color-surface-dark);
   color: var(--color-text-light);
-  clip-path: polygon(0 0, 100% 67px, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 150px, 100% 100%, 0 100%);
   margin-top: -50px;
 }
 
