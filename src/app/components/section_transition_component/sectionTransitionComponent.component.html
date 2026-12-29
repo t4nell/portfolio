@@ -1,8 +1,10 @@
 <div class="content-limit transitionLimit">
-  <div
+  <a
     [class]="'arrowContainer arrowContainer--' + direction()"
     [class.arrowContainer--nudge]="nudged()"
-    aria-hidden="true"
+    [href]="'#' + targetId()"
+    [attr.aria-label]="'Scroll to ' + targetId()"
+    (click)="onArrowClick($event)"
   >
     <img
       #arrow
@@ -10,5 +12,5 @@
       src="/assets/icons/project/arrowDiagonal.svg"
       alt=""
     >
-  </div>
+  </a>
 </div>

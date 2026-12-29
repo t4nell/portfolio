@@ -1,16 +1,16 @@
 # Portfolio – Michel Korfmacher
 
-Persönliche Portfolio-Website als Angular-App. Zeigt Projekte, Skills und Referenzen und enthält ein Kontaktformular sowie Impressum und Datenschutzerklärung.
+Personal portfolio website built as an Angular application. It showcases projects, skills, and references and includes a contact form, legal notice, and privacy policy.
 
 Live: [michel-korfmacher.de](https://michel-korfmacher.de)
 
 ## Features
 
-- Einseiten-Portfolio mit Hero, About, Skills, Portfolio, References und Kontakt
-- Sprachumschaltung EN / DE
-- Eigene Routen für Legal Notice und Privacy Policy (Browser-Zurück funktioniert)
-- Kontaktformular mit Validierung und Versand über `sendMail.php`
-- Responsive Layout inkl. Widescreen ab 1440px
+- Single-page portfolio with Hero, About, Skills, Portfolio, References, and Contact sections
+- English/German language switch
+- Dedicated routes for the legal notice and privacy policy with browser back-navigation support
+- Contact form with validation and email delivery through `sendMail.php`
+- Responsive layout including widescreen support from 1440px
 
 ## Tech Stack
 
@@ -18,40 +18,39 @@ Live: [michel-korfmacher.de](https://michel-korfmacher.de)
 - TypeScript
 - SCSS
 - Angular Router
-- PHP (`sendMail.php`) für den Mailversand auf ALL-INKL
+- PHP (`sendMail.php`) for email delivery on ALL-INKL
 
-## Gezeigte Projekte
+## Featured Projects
 
-| Projekt | URL |
+| Project | URL |
 | --- | --- |
 | Poll-App | https://pollapp.michel-korfmacher.de |
 | Succublood | https://succublood.michel-korfmacher.de |
 | Join | https://join.michel-korfmacher.de |
-| Memory | https://memory.michel-korfmacher.de |
 
-## Routen
+## Routes
 
-| Pfad | Seite |
+| Path | Page |
 | --- | --- |
-| `/` | Startseite |
-| `/legal-notice` | Impressum |
-| `/privacy-policy` | Datenschutzerklärung |
+| `/` | Home |
+| `/legal-notice` | Legal Notice |
+| `/privacy-policy` | Privacy Policy |
 
-## Voraussetzungen
+## Requirements
 
-- Node.js 20 oder neuer
+- Node.js 20 or newer
 - npm
 
-## Lokal starten
+## Run Locally
 
 ```bash
 npm install
 npm start
 ```
 
-Die App läuft unter `http://localhost:4200/` und lädt bei Änderungen automatisch neu.
+The application runs at `http://localhost:4200/` and reloads automatically when files change.
 
-Alternativ:
+Alternatively:
 
 ```bash
 ng serve
@@ -63,34 +62,34 @@ ng serve
 npm run build
 ```
 
-Der Upload-Ordner liegt unter:
+The deployment files are generated in:
 
 ```text
 dist/portfolio/browser
 ```
 
-Dort befinden sich u. a.:
+This directory includes:
 
-- `index.html` und die gebauten JS/CSS-Dateien
+- `index.html` and the compiled JavaScript/CSS files
 - `assets/`
 - `sendMail.php`
-- `.htaccess` (wichtig für die Angular-Routen auf dem Server)
+- `.htaccess` (required for Angular routes on the server)
 
 ## Deployment (ALL-INKL)
 
-1. Inhalt von `dist/portfolio/browser` in den Webroot der Domain hochladen
-2. Sicherstellen, dass `.htaccess` mit hochgeladen wird (sonst liefern `/legal-notice` und `/privacy-policy` beim Reload einen 404)
-3. Kontaktformular testen (`sendMail.php` muss erreichbar sein)
+1. Upload the contents of `dist/portfolio/browser` to the domain's web root.
+2. Ensure that `.htaccess` is uploaded as well; otherwise, reloading `/legal-notice` or `/privacy-policy` returns a 404 error.
+3. Test the contact form and verify that `sendMail.php` is accessible.
 
-## Projektstruktur (Auszug)
+## Project Structure
 
 ```text
 src/app/
   components/     Sections (Hero, About, Skills, Portfolio, …)
   layout/         Header, Menu, Footer, Home, Legal, Privacy
-  core/           LanguageService, Übersetzungen, Social Links
+  core/           LanguageService, translations, social links
 public/
-  assets/         Bilder, Icons, Fonts
-  sendMail.php    Kontaktformular-Backend
-  .htaccess       SPA-Fallback für den Apache-Server
+  assets/         Images, icons, fonts
+  sendMail.php    Contact form backend
+  .htaccess       SPA fallback for the Apache server
 ```

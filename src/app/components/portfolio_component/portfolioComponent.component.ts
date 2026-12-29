@@ -56,17 +56,6 @@ export class PortfolioComponent {
       image: '/assets/images/join.webp',
       link: 'https://join.michel-korfmacher.de',
       github: 'https://github.com/t4nell/Join-455'
-    },
-    {
-      name: 'Memory',
-      skills: 'Figma | TypeScript | HTML | CSS | Vite',
-      description: {
-        en: 'Two-player memory game in the browser. \nChoose a theme, starting player and board size, \nthen flip cards to find matching pairs.',
-        de: 'Zweispieler-Memory im Browser. \nWähle Theme, Startspieler und Spielfeldgröße, \ndecke Karten auf und finde passende Paare.'
-      },
-      image: '/assets/images/memory.webp',
-      link: 'https://memory.michel-korfmacher.de',
-      github: 'https://github.com/t4nell/Memory-app'
     }
   ];
 

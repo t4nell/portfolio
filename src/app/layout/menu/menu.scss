@@ -118,15 +118,18 @@
 }
 
 .menuContact {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-  padding: 125px var(--spacing-md) var(--spacing-md);
   background-color: var(--color-surface-dark);
   color: var(--color-text-light);
   clip-path: polygon(0 0, 100% 150px, 100% 100%, 0 100%);
   margin-top: -50px;
+}
+
+.menuContactInner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: 125px var(--page-padding-x) var(--spacing-md);
 }
 
 .menuContactText {
@@ -196,11 +199,14 @@
     padding-left: 16px;
   }
   .menuContact {
+    min-height: 150px;
+    clip-path: polygon(0 40px, 100% 100px, 100% 100%, 0 100%);
+  }
+
+  .menuContactInner {
     flex-direction: column;
     align-items: center;
-    min-height: 150px;
     padding-top: 80px;
-    clip-path: polygon(0 40px, 100% 100px, 100% 100%, 0 100%);
   }
 
   .menuContactText {

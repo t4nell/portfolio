@@ -20,6 +20,7 @@ export type ArrowDirection = 'down-left' | 'down-right';
 })
 export class SectionTransitionComponent {
   readonly direction = input<ArrowDirection>('down-left');
+  readonly targetId = input.required<string>();
   readonly nudged = signal(false);
 
   private readonly arrow = viewChild<ElementRef<HTMLImageElement>>('arrow');
@@ -67,5 +68,17 @@ export class SectionTransitionComponent {
     } else if (entry.intersectionRatio === 0) {
       this.nudged.set(false);
     }
+  }
+
+  /**
+   * Smoothly scrolls to the section linked by the arrow.
+   * @param event - The arrow link click event
+   */
+  onArrowClick(event: Event): void {
+    event.preventDefault();
+    document.getElementById(this.targetId())?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
   }
 }
